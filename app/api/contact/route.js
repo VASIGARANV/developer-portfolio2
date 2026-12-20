@@ -3,20 +3,24 @@ import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 import { personalData } from '@/utils/data/personal-data';
 
+const emailAddress = process.env.EMAIL_ADDRESS?.trim();
+const gmailPasskey = process.env.GMAIL_PASSKEY?.replace(/\s/g, '');
+const contactReceiverEmail =
+  process.env.CONTACT_RECEIVER_EMAIL?.trim() || personalData.email;
+
 // Create and configure Nodemailer transporter
 const transporter = nodemailer.createTransport({
-  service: 'gmail',
   host: 'smtp.gmail.com',
-  port: 587,
-  secure: false, 
+  port: 465,
+  secure: true,
   auth: {
-    user: process.env.EMAIL_ADDRESS,
-    pass: process.env.GMAIL_PASSKEY, 
+    user: emailAddress,
+    pass: gmailPasskey,
   },
 });
 
 // If SMTP credentials are missing, warn (helpful during development)
-if (!process.env.EMAIL_ADDRESS || !process.env.GMAIL_PASSKEY) {
+if (!emailAddress || !gmailPasskey) {
   console.warn('SMTP not configured: set EMAIL_ADDRESS and GMAIL_PASSKEY environment variables. Contact emails will fail until configured.');
 }
 
@@ -56,8 +60,8 @@ async function sendEmail(payload, message) {
   const { name, email, message: userMessage } = payload;
   
   const mailOptions = {
-    from: `Portfolio <${process.env.EMAIL_ADDRESS}>`, 
-    to: personalData.email || process.env.EMAIL_ADDRESS, 
+    from: `Portfolio <${emailAddress}>`,
+    to: contactReceiverEmail || emailAddress,
     subject: `New Message From ${name}`, 
     text: message, 
     html: generateEmailTemplate(name, email, userMessage), 

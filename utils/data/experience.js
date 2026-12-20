@@ -8,13 +8,13 @@ export const experiences = [
   {
     id: 2,
     title: 'Software Engineer',
-    company: "Novel Office Marathahalli",
+    company: "Novel Office",
     duration: "(Sep 2025 - Dec 2025)"
   },
   {
     id: 3,
     title: "FullStack Developer Intern",
-    company: "Pyspiders Marathahalli",
+    company: "Pyspiders",
     duration: "(Aug 2024 - Aug 2025)"
   },
   
